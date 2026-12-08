@@ -3,12 +3,563 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NovaLabs — Official Hub</title>
+  <title>NovaLabs — Android &amp; iOS Apps for Modern Creators</title>
+  <meta name="description" content="Official NovaLabs app studio. Download Viral Clip Studio APK for Android, explore upcoming iOS releases, read creator guides, or hire us for custom apps & websites." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338BDF8'/%3E%3Cstop offset='55%25' stop-color='%23818CF8'/%3E%3Cstop offset='100%25' stop-color='%23C084FC'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='1.5' y='1.5' width='37' height='37' rx='10.5' fill='%230B1221' stroke='url(%23g)' stroke-width='2'/%3E%3Crect x='10' y='12' width='4.2' height='17' rx='2.1' fill='url(%23g)' opacity='0.85'/%3E%3Crect x='23.8' y='12' width='4.2' height='17' rx='2.1' fill='url(%23g)' opacity='0.85'/%3E%3Cpath d='M12.1 14.1 L25.9 26.9' stroke='url(%23g)' stroke-width='4.2' stroke-linecap='round'/%3E%3Cpath d='M31.2 5 L32.2 7.8 L35 8.8 L32.2 9.8 L31.2 12.6 L30.2 9.8 L27.4 8.8 L30.2 7.8 Z' fill='%23F8FAFC'/%3E%3C/svg%3E" />
+
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1712564544930865"
-       crossorigin="anonymous"></script>
-  <meta http-equiv="refresh" content="2;url=https://asrex456-ui.github.io/novalabs/" />
+     crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #070B14;
+      --surface: #0F172A;
+      --surface-2: #162036;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --accent: #38BDF8;
+      --accent-2: #818CF8;
+      --accent-3: #C084FC;
+      --green: #22C55E;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Top Navigation */
+    .navbar {
+      background: rgba(7, 11, 20, 0.94);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 1.3rem;
+      letter-spacing: -0.03em;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .brand:hover {
+      transform: translateY(-1px);
+      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.35));
+    }
+    .brand-logo-svg {
+      width: 38px;
+      height: 38px;
+      display: block;
+      flex-shrink: 0;
+    }
+    .brand-wordmark {
+      display: flex;
+      align-items: baseline;
+      line-height: 1;
+    }
+    .brand-wordmark .nova {
+      color: #F8FAFC;
+      font-weight: 800;
+    }
+    .brand-wordmark .labs {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #070B14 !important;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 10px;
+    }
+
+    /* 3-Column Layout with Side Ad Rails */
+    .page-grid {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1040px) 180px;
+      justify-content: center;
+      gap: 20px;
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+      align-items: start;
+    }
+    .side-ad-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 180px;
+    }
+    .side-ad-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      min-height: 460px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .ad-badge {
+      display: inline-block;
+      margin: 0 auto;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    @media (max-width: 1320px) {
+      .page-grid { grid-template-columns: minmax(0, 1040px); }
+      .side-ad-rail { display: none; }
+    }
+
+    /* Main Content Container */
+    .main-column { width: 100%; }
+
+    header.hero {
+      position: relative;
+      text-align: center;
+      padding: 40px 20px 36px;
+      background: radial-gradient(circle at top, rgba(56, 189, 248, 0.14), transparent 65%);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      margin-bottom: 28px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      margin-bottom: 16px;
+    }
+    header.hero h1 {
+      font-size: clamp(2rem, 4.4vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    header.hero p {
+      max-width: 640px;
+      margin: 0 auto 24px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--green);
+      color: #052e16;
+      font-weight: 800;
+      padding: 12px 22px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+
+    /* Stats Strip */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 34px;
+      text-align: center;
+    }
+    .stat-item strong { display: block; font-size: 1rem; color: var(--text); }
+    .stat-item span { font-size: 0.82rem; color: var(--muted); }
+
+    /* Sections */
+    .section { margin-bottom: 40px; }
+    .section-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .tag {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(129, 140, 248, 0.14);
+      color: var(--accent-2);
+    }
+    .card h3 { font-size: 1.2rem; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: #CBD5E1;
+    }
+    .feature-list li::before { content: "✓ "; color: var(--green); font-weight: 700; }
+
+    /* Forms */
+    form.box-form { display: grid; gap: 12px; }
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    button.submit-btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #070B14;
+      font-weight: 800;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    /* FAQ */
+    details.faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+    }
+    details.faq-item summary {
+      font-weight: 700;
+      cursor: pointer;
+    }
+    details.faq-item p {
+      color: var(--muted);
+      margin-top: 8px;
+      font-size: 0.92rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .footer-links a:hover { color: var(--accent); }
+  </style>
 </head>
 <body>
-  <p>Redirecting to <a href="https://asrex456-ui.github.io/novalabs/">NovaLabs</a>...</p>
+
+  <nav class="navbar">
+    <a href="index.html" class="brand" aria-label="NovaLabs Home">
+      <svg class="brand-logo-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="nl-bg" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#131F3A" />
+            <stop offset="100%" stop-color="#090E1A" />
+          </linearGradient>
+          <linearGradient id="nl-grad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#38BDF8" />
+            <stop offset="52%" stop-color="#818CF8" />
+            <stop offset="100%" stop-color="#C084FC" />
+          </linearGradient>
+          <linearGradient id="nl-beam" x1="12" y1="13" x2="27" y2="28" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#E0F2FE" />
+            <stop offset="45%" stop-color="#38BDF8" />
+            <stop offset="100%" stop-color="#C084FC" />
+          </linearGradient>
+        </defs>
+        <rect x="1.5" y="1.5" width="37" height="37" rx="10.5" fill="url(#nl-bg)" stroke="url(#nl-grad)" stroke-width="1.6" />
+        <rect x="10" y="12" width="4.2" height="17" rx="2.1" fill="url(#nl-grad)" opacity="0.82" />
+        <rect x="23.8" y="12" width="4.2" height="17" rx="2.1" fill="url(#nl-grad)" opacity="0.82" />
+        <path d="M12.1 14.1 L25.9 26.9" stroke="url(#nl-beam)" stroke-width="4.2" stroke-linecap="round" />
+        <path d="M31.2 5 L32.2 7.8 L35 8.8 L32.2 9.8 L31.2 12.6 L30.2 9.8 L27.4 8.8 L30.2 7.8 Z" fill="#F8FAFC" />
+      </svg>
+      <span class="brand-wordmark">
+        <span class="nova">Nova</span><span class="labs">Labs</span>
+      </span>
+    </a>
+    <div class="nav-links">
+      <a href="#apps">Apps</a>
+      <a href="guides.html">Guides</a>
+      <a href="#pro-pass">Pro Pass</a>
+      <a href="#request">Request / Hire</a>
+      <a href="#faq">FAQ</a>
+      <a href="#apps" class="nav-cta">Get Apps</a>
+    </div>
+  </nav>
+
+  <div class="page-grid">
+    <!-- Left Side Ad Rail -->
+    <aside class="side-ad-rail" aria-label="Left Advertisement">
+      <div class="side-ad-box">
+        <span class="ad-badge">AD</span>
+        <!-- NovaLabs Sidebar -->
+        <ins class="adsbygoogle"
+             style="display:block; width:100%;"
+             data-ad-client="ca-pub-1712564544930865"
+             data-ad-slot="8078382013"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </div>
+    </aside>
+
+    <!-- Main Center Content -->
+    <main class="main-column">
+      <header class="hero">
+        <span class="pill">Android &amp; iOS Creator Ecosystem</span>
+        <h1>Smart Mobile Apps Built for <span class="gradient-text">Android &amp; iOS Creators</span></h1>
+        <p>Fast, lightweight, and clutter-free mobile tools crafted by NovaLabs. Download official Android releases, request new apps, or hire us for custom mobile &amp; web builds.</p>
+        <div class="hero-actions">
+          <a href="#apps" class="btn-primary">Explore &amp; Download Apps</a>
+          <a href="#request" class="btn-secondary">Request an App / Hire Us</a>
+        </div>
+      </header>
+
+      <div class="stats-bar">
+        <div class="stat-item"><strong>Android &amp; iOS</strong><span>Cross-Platform Creator Suite</span></div>
+        <div class="stat-item"><strong>100% Official</strong><span>Verified Releases &amp; App Store</span></div>
+        <div class="stat-item"><strong>Custom Builds</strong><span>Personal APKs &amp; Websites</span></div>
+        <div class="stat-item"><strong>India &amp; Global</strong><span>UPI, Cards &amp; PayPal Support</span></div>
+      </div>
+
+      <!-- Apps Section -->
+      <section id="apps" class="section">
+        <h2 class="section-title">Official NovaLabs Apps</h2>
+        <p class="section-sub">Download verified releases directly from NovaLabs.</p>
+
+        <div class="cards-grid">
+          <div class="card">
+            <div>
+              <span class="tag">ANDROID LIVE • v1.1.0</span>
+              <h3 style="margin-top:10px;">Viral Clip Studio</h3>
+              <p style="margin-top:6px;">All-in-one short-form video creator suite with YouTube Viral Clipper, Streamer Split, Auto-Split Shorts, Multi-Clip Merger, Photo-to-Video Reels, and Filmora 16 FX.</p>
+              <ul class="feature-list" style="margin-top:12px;">
+                <li>Color LUTs, Motion FX &amp; Audio Presets</li>
+                <li>Offline FFmpeg 1080p Rendering</li>
+                <li>Free Daily Exports + 30-Day Pro Pass</li>
+              </ul>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a href="https://github.com/asrex456-ui/novalabs/releases/download/v1.1.0/Viral-Clip-Studio-v1.1.0.apk" class="btn-primary">Download APK (v1.1.0)</a>
+              <span class="btn-secondary" style="opacity:0.75;">iOS (Soon)</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <span class="tag">UPCOMING SUITE</span>
+              <h3 style="margin-top:10px;">NovaLabs AI Studio</h3>
+              <p style="margin-top:6px;">Next-generation creator assistant for smart captions, hook generation, voiceover prep, and rapid social media workflows.</p>
+              <ul class="feature-list" style="margin-top:12px;">
+                <li>Fast Short-Form Hook &amp; Script Tools</li>
+                <li>Lightweight Mobile-First Interface</li>
+                <li>Built for YouTube &amp; Instagram Creators</li>
+              </ul>
+            </div>
+            <a href="#request" class="btn-secondary" style="text-align:center;">Join Early Access / Request Feature</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pro Pass Section -->
+      <section id="pro-pass" class="section">
+        <h2 class="section-title">30-Day Creator Pro Pass</h2>
+        <p class="section-sub">No auto-renewal surprises. Unlock unlimited exports, all Filmora FX presets, and an ad-free studio inside Viral Clip Studio.</p>
+        <div class="cards-grid">
+          <div class="card">
+            <div>
+              <span class="tag">INDIA (UPI / CARDS)</span>
+              <h3 style="margin-top:10px;">₹49 Trial / ₹199 Monthly</h3>
+              <p style="margin-top:6px;">Instant activation inside the Viral Clip Studio Android app via Razorpay.</p>
+            </div>
+            <a href="https://github.com/asrex456-ui/novalabs/releases/download/v1.1.0/Viral-Clip-Studio-v1.1.0.apk" class="btn-secondary" style="text-align:center;">Open in App to Activate</a>
+          </div>
+          <div class="card">
+            <div>
+              <span class="tag">GLOBAL (USD)</span>
+              <h3 style="margin-top:10px;">$1.99 Trial / $4.99 Monthly</h3>
+              <p style="margin-top:6px;">International creator pass with unlimited 1080p renders and full preset access.</p>
+            </div>
+            <a href="https://github.com/asrex456-ui/novalabs/releases/download/v1.1.0/Viral-Clip-Studio-v1.1.0.apk" class="btn-secondary" style="text-align:center;">Download App</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Request / Hire Section -->
+      <section id="request" class="section">
+        <h2 class="section-title">Public App Demand &amp; Custom Client Hire</h2>
+        <p class="section-sub">Suggest a new tool for NovaLabs or hire us to build your custom Android app, iOS build, or business website.</p>
+        <div class="cards-grid">
+          <div class="card">
+            <h3>Suggest a New App / Feature</h3>
+            <form class="box-form" action="https://formsubmit.co/asrex456@gmail.com" method="POST">
+              <input type="hidden" name="_subject" value="NovaLabs — Public App Idea" />
+              <input type="text" name="name" placeholder="Your Name" required />
+              <input type="email" name="email" placeholder="Your Email" required />
+              <textarea name="idea" rows="3" placeholder="Describe the app or tool you want us to build..." required></textarea>
+              <button type="submit" class="submit-btn">Submit App Idea</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>Hire NovaLabs (Custom App / Web)</h3>
+            <form class="box-form" action="https://formsubmit.co/asrex456@gmail.com" method="POST">
+              <input type="hidden" name="_subject" value="NovaLabs — Custom Client Inquiry" />
+              <input type="text" name="client_name" placeholder="Your Name / Brand" required />
+              <input type="email" name="client_email" placeholder="Your Email" required />
+              <select name="project_type">
+                <option value="Android APK">Custom Android App (APK)</option>
+                <option value="Website">Business / Portfolio Website</option>
+                <option value="Android + Website">Android App + Website Bundle</option>
+              </select>
+              <textarea name="details" rows="2" placeholder="Project requirements &amp; budget range..." required></textarea>
+              <button type="submit" class="submit-btn">Send Project Inquiry</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section id="faq" class="section">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <details class="faq-item">
+          <summary>Is Viral Clip Studio safe to install on Android?</summary>
+          <p>Yes. Always download the official signed APK directly from NovaLabs (asrex456-ui.github.io/novalabs) or our official GitHub Releases page.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does the 30-Day Pro Pass auto-renew?</summary>
+          <p>No. It is a one-time 30-day pass with no hidden recurring auto-debit.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How can I contact NovaLabs for support or custom projects?</summary>
+          <p>Use the form above or email us directly at <strong>asrex456@gmail.com</strong>.</p>
+        </details>
+      </section>
+    </main>
+
+    <!-- Right Side Ad Rail -->
+    <aside class="side-ad-rail" aria-label="Right Advertisement">
+      <div class="side-ad-box">
+        <span class="ad-badge">AD</span>
+        <!-- NovaLabs Sidebar -->
+        <ins class="adsbygoogle"
+             style="display:block; width:100%;"
+             data-ad-client="ca-pub-1712564544930865"
+             data-ad-slot="8078382013"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="guides.html">Creator Guides</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms &amp; Conditions</a>
+      <a href="refund.html">Refund Policy</a>
+    </div>
+    <p>&copy; 2026 NovaLabs. Built for Android &amp; iOS Creators Worldwide.</p>
+  </footer>
+
 </body>
 </html>
