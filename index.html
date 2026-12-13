@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NovaLabs — Android Apps for Modern Creators</title>
-  <meta name="description" content="Official NovaLabs app studio. Download Viral Clip Studio APK for Android, read creator guides, or hire us for custom Android apps &amp; websites." />
+  <meta name="description" content="Official NovaLabs app studio. Download Viral Clip Studio Free Beta APK for Android, read creator guides, or hire us for custom Android apps &amp; websites." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338BDF8'/%3E%3Cstop offset='55%25' stop-color='%23818CF8'/%3E%3Cstop offset='100%25' stop-color='%23C084FC'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='1.5' y='1.5' width='37' height='37' rx='10.5' fill='%230B1221' stroke='url(%23g)' stroke-width='2'/%3E%3Crect x='10' y='12' width='4.2' height='17' rx='2.1' fill='url(%23g)' opacity='0.85'/%3E%3Crect x='23.8' y='12' width='4.2' height='17' rx='2.1' fill='url(%23g)' opacity='0.85'/%3E%3Cpath d='M12.1 14.1 L25.9 26.9' stroke='url(%23g)' stroke-width='4.2' stroke-linecap='round'/%3E%3Cpath d='M31.2 5 L32.2 7.8 L35 8.8 L32.2 9.8 L31.2 12.6 L30.2 9.8 L27.4 8.8 L30.2 7.8 Z' fill='%23F8FAFC'/%3E%3C/svg%3E" />
 
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1712564544930865"
      crossorigin="anonymous"></script>
   <style>
-    :root {Viral.Clip.Studio.apk
+    :root {
       --bg: #070B14;
       --surface: #0F172A;
       --surface-2: #162036;
@@ -165,7 +165,13 @@
       border-radius: 12px;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      opacity: 0.94;
     }
     .btn-secondary {
       background: var(--surface-2);
@@ -174,6 +180,7 @@
       padding: 12px 22px;
       border-radius: 12px;
       border: 1px solid var(--border);
+      transition: border-color 0.2s ease;
     }
     .btn-secondary:hover { border-color: var(--accent); }
 
@@ -220,6 +227,10 @@
       justify-content: space-between;
       gap: 14px;
     }
+    .card.beta-highlight {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.96), rgba(30, 27, 75, 0.55));
+    }
     .tag {
       display: inline-block;
       width: fit-content;
@@ -229,6 +240,10 @@
       border-radius: 999px;
       background: rgba(129, 140, 248, 0.14);
       color: var(--accent-2);
+    }
+    .tag.green {
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ADE80;
     }
     .card h3 { font-size: 1.2rem; }
     .card p { color: var(--muted); font-size: 0.92rem; }
@@ -338,7 +353,7 @@
     <div class="nav-links">
       <a href="#apps">Apps</a>
       <a href="guides.html">Guides</a>
-      <a href="#pro-pass">Pro Pass</a>
+      <a href="#free-beta">Free Beta</a>
       <a href="#request">Request / Hire</a>
       <a href="#faq">FAQ</a>
       <a href="#apps" class="nav-cta">Get Apps</a>
@@ -349,20 +364,20 @@
     <!-- Main Center Content -->
     <main class="main-column">
       <header class="hero">
-        <span class="pill">Android Creator Ecosystem</span>
+        <span class="pill">First 100 Followers • 1-Month Free Beta Live</span>
         <h1>Smart Mobile Apps Built for <span class="gradient-text">Android Creators</span></h1>
-        <p>Fast, lightweight, and clutter-free mobile tools crafted by NovaLabs. Download official Android releases, request new apps, or hire us for custom mobile &amp; web builds.</p>
+        <p>Fast, lightweight, and clutter-free mobile tools crafted by NovaLabs. Download the Viral Clip Studio 1-Month Free Beta APK, request new apps, or hire us for custom mobile &amp; web builds.</p>
         <div class="hero-actions">
-          <a href="#apps" class="btn-primary">Explore &amp; Download Apps</a>
+          <a href="#apps" class="btn-primary">Download Free Beta APK</a>
           <a href="#request" class="btn-secondary">Request an App / Hire Us</a>
         </div>
       </header>
 
       <div class="stats-bar">
-        <div class="stat-item"><strong>Android Studio</strong><span>Creator Video &amp; Utility Suite</span></div>
-        <div class="stat-item"><strong>100% Official</strong><span>Direct Signed APK Releases</span></div>
+        <div class="stat-item"><strong>1 Month FREE</strong><span>First 100 Followers Beta</span></div>
+        <div class="stat-item"><strong>100% Official</strong><span>Direct Signed APK (~68 MB)</span></div>
+        <div class="stat-item"><strong>Zero Payment</strong><span>All Pro FX &amp; 1080p Unlocked</span></div>
         <div class="stat-item"><strong>Custom Builds</strong><span>Personal APKs &amp; Websites</span></div>
-        <div class="stat-item"><strong>Easy Support</strong><span>UPI &amp; Cards via Razorpay</span></div>
       </div>
 
       <!-- Apps Section -->
@@ -371,19 +386,19 @@
         <p class="section-sub">Download verified releases directly from NovaLabs.</p>
 
         <div class="cards-grid">
-          <div class="card">
+          <div class="card beta-highlight">
             <div>
-              <span class="tag">ANDROID LIVE • v1.1.0</span>
+              <span class="tag green">1-MONTH FREE BETA • v1.1.0</span>
               <h3 style="margin-top:10px;">Viral Clip Studio</h3>
-              <p style="margin-top:6px;">All-in-one short-form video creator suite with Viral Shorts Clipper, Streamer Split, Auto-Split Shorts, Multi-Clip Merger, Photo-to-Video Reels, and Pro Cinematic FX.</p>
+              <p style="margin-top:6px;">All-in-one short-form video creator suite with YouTube Viral Shorts Clipper, Streamer Split, Auto-Split Shorts, Multi-Clip Merger, Photo-to-Video Reels, and Pro Cinematic FX.</p>
               <ul class="feature-list" style="margin-top:12px;">
-                <li>Color LUTs, Motion FX &amp; Audio Presets</li>
-                <li>Offline FFmpeg 1080p Rendering</li>
-                <li>Free Daily Exports + 30-Day Pro Pass</li>
+                <li>All Pro FX, LUTs &amp; Audio Presets Unlocked</li>
+                <li>Offline FFmpeg 1080p HD Rendering</li>
+                <li>Free till 12 Jan 2027 (No Card • Only Small Ads)</li>
               </ul>
             </div>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <a href="https://github.com/asrex456-ui/novalabs/releases/download/v1.1.0/Viral.Clip.Studio.apk" class="btn-primary">Download APK (v1.1.0)</a>
+              <a href="https://github.com/asrex456-ui/novalabs/releases/download/v1.1.0/Viral.Clip.Studio.apk" class="btn-primary">Download Free Beta APK (v1.1.0)</a>
             </div>
           </div>
 
@@ -403,26 +418,37 @@
         </div>
       </section>
 
-      <!-- Pro Pass Section -->
-      <section id="pro-pass" class="section">
-        <h2 class="section-title">30-Day Creator Pro Pass</h2>
-        <p class="section-sub">No auto-renewal surprises. Unlock unlimited exports, all Pro FX presets, and an ad-free studio inside Viral Clip Studio.</p>
+      <!-- 1-Month Free Beta Section -->
+      <section id="free-beta" class="section">
+        <h2 class="section-title">First 100 Followers — 1-Month Free Beta</h2>
+        <p class="section-sub">Zero payment, zero card required. Try every Pro feature free until 12 Jan 2027 and share your feedback to shape future updates.</p>
         <div class="cards-grid">
-          <div class="card">
+          <div class="card beta-highlight">
             <div>
-              <span class="tag">INDIA (UPI / CARDS)</span>
-              <h3 style="margin-top:10px;">₹49 Trial / ₹199 Monthly</h3>
-              <p style="margin-top:6px;">Instant activation inside the Viral Clip Studio Android app via Razorpay.</p>
+              <span class="tag green">OPEN NOW • FIRST 100 SEATS</span>
+              <h3 style="margin-top:10px;">₹0 / 1 Month Full Pro Beta</h3>
+              <p style="margin-top:6px;">Valid till <strong>12 Jan 2027</strong>. All Pro features are pre-unlocked inside the APK — supported only by small in-app ads to keep servers running.</p>
+              <ul class="feature-list" style="margin-top:12px;">
+                <li>YouTube Viral Graph Auto Clipper &amp; Streamer Split</li>
+                <li>Unlimited 1080p HD Exports &amp; Pro FX Unlocked</li>
+                <li>No Login, No UPI, No Card Required</li>
+              </ul>
             </div>
-            <a href="https://github.com/asrex456-ui/novalabs/releases/download/v1.1.0/Viral.Clip.Studio.apk" class="btn-secondary" style="text-align:center;">Open in App to Activate</a>
+            <a href="https://github.com/asrex456-ui/novalabs/releases/download/v1.1.0/Viral.Clip.Studio.apk" class="btn-primary" style="text-align:center;">Download Free Beta Now</a>
           </div>
+
           <div class="card">
             <div>
-              <span class="tag">GLOBAL (USD)</span>
-              <h3 style="margin-top:10px;">$1.99 Trial / $4.99 Monthly</h3>
-              <p style="margin-top:6px;">International creator pass with unlimited 1080p renders and full preset access.</p>
+              <span class="tag">AFTER BETA CLOSES</span>
+              <h3 style="margin-top:10px;">Creator Pro Pass (Post-Beta)</h3>
+              <p style="margin-top:6px;">Once the first 100 beta seats close, regular 30-day one-time passes (₹49 Trial / ₹199 Monthly in India, $1.99 / $4.99 Global) will be available for an ad-free studio with no auto-renewal.</p>
+              <ul class="feature-list" style="margin-top:12px;">
+                <li>Early Beta Testers Get Priority Feature Requests</li>
+                <li>One-Time Pass Only — Zero Auto-Debit</li>
+                <li>Tell Us What to Build Next for v1.2</li>
+              </ul>
             </div>
-            <a href="https://github.com/asrex456-ui/novalabs/releases/download/v1.1.0/Viral.Clip.Studio.apk" class="btn-secondary" style="text-align:center;">Download App</a>
+            <a href="#request" class="btn-secondary" style="text-align:center;">Send Beta Feedback / Feature Idea</a>
           </div>
         </div>
       </section>
@@ -469,11 +495,15 @@
           <p>Yes. Always download the official signed APK directly from NovaLabs (asrex456-ui.github.io) or our official GitHub Releases page.</p>
         </details>
         <details class="faq-item">
-          <summary>Does the 30-Day Pro Pass auto-renew?</summary>
-          <p>No. It is a one-time 30-day pass with no hidden recurring auto-debit.</p>
+          <summary>How does the 1-Month Free Beta work?</summary>
+          <p>The first 100 users get all Pro features (1080p HD exports, Pro FX, Streamer Split, Photo Reels) unlocked free until 12 Jan 2027. No card or payment is needed — small in-app ads keep the servers running.</p>
         </details>
         <details class="faq-item">
-          <summary>How can I contact NovaLabs for support or custom projects?</summary>
+          <summary>Will I be charged automatically after the Free Beta ends?</summary>
+          <p>No. We do not collect any card or UPI details during the Free Beta, and even future 30-Day Pro Passes are one-time with zero auto-debit.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How can I contact NovaLabs for feedback or custom projects?</summary>
           <p>Use the form above or email us directly at <strong>asrex456@gmail.com</strong>.</p>
         </details>
       </section>
